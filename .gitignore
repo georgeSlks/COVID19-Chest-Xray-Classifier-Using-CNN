@@ -1,1 +1,27 @@
+#Python Virtual Enviroment
 .venv/
+
+# Ignore dataset contents
+dataset/*
+
+# Keep directory structure
+!dataset/
+!dataset/raw/
+!dataset/raw/COVID/
+!dataset/raw/COVID/images/
+!dataset/raw/Normal/
+!dataset/raw/Normal/images/
+
+!dataset/processed/
+!dataset/processed/train/
+!dataset/processed/train/COVID/
+!dataset/processed/train/Normal/
+!dataset/processed/val/
+!dataset/processed/val/COVID/
+!dataset/processed/val/Normal/
+!dataset/processed/test/
+!dataset/processed/test/COVID/
+!dataset/processed/test/Normal/
+
+# Keep placeholder files
+!.gitkeep
