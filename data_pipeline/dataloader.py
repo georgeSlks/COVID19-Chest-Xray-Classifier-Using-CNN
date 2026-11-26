@@ -2,7 +2,7 @@ import os
 from PIL import Image
 from torch.utils.data import Dataset, DataLoader
 
-from data.datapreproc import train_transform, test_transform
+from data_pipeline.datapreproc import train_transform, test_transform
 
 
 # Dataset class for COVID and Normal images
