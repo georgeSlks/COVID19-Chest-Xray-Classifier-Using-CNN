@@ -7,3 +7,10 @@ dataset/**
 # Keep dataset directory structure
 !dataset/**/
 !dataset/**/.gitkeep
+
+# Ignore all results contents
+results/**
+
+# Keep results directory
+!results/
+!results/.gitkeep
