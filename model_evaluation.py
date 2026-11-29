@@ -1,7 +1,10 @@
-
 import os
 import torch
+import numpy as np
 from tqdm import tqdm
+
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, roc_auc_score
+
 
 from models.densenet121 import get_model
 from data_pipeline.dataloader import create_dataloaders
@@ -14,6 +17,7 @@ MODEL_PATH = "results/model.pth"
 
 def evaluate():
 
+    # Select device
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     print(f"Evaluation device: {device}")
@@ -82,5 +86,57 @@ def evaluate():
     return true_labels, predictions, probabilities
 
 
+def calculate_metrics(true_labels, predictions, probabilities):
+
+    # Calculate accuracy
+    accuracy = accuracy_score(true_labels, predictions)
+
+    # Generate classification report
+    report = classification_report(
+        true_labels,
+        predictions,
+        labels=[0, 1],
+        target_names=["Normal", "COVID"],
+        zero_division=0
+    )
+
+    # Calculate ROC-AUC
+    probabilities = np.array(probabilities)
+
+    auc = roc_auc_score(
+        true_labels,
+        probabilities[:, 1]
+    )
+
+    # Calculate confusion matrix
+    matrix = confusion_matrix(
+        true_labels,
+        predictions,
+        labels=[0, 1]
+    )
+
+    # Display evaluation results
+    print("\n========== MODEL EVALUATION ==========")
+
+    print(f"\nAccuracy: {accuracy:.4f}")
+
+    print("\nClassification Report:")
+    print(report)
+
+    print(f"ROC-AUC: {auc:.4f}")
+
+    print("\nConfusion Matrix:")
+    print(matrix)
+
+    print("======================================")
+
+
 if __name__ == "__main__":
-    evaluate()
+
+    true_labels, predictions, probabilities = evaluate()
+
+    calculate_metrics(
+        true_labels,
+        predictions,
+        probabilities
+    )
